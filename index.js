@@ -1,22 +1,3 @@
-// const http = require('http');
-
-// const myserver=http.createServer((req, res) => {
-//     if(req.url=='/'){
-//     res.end('Welcome to ABES Enginnering College');}
-
-//     else if(req.url=='/about us'){
-//         res.end('ABES Engineering College is a premier institution located in Ghaziabad, Uttar Pradesh, India. Established in 2000, the college has been committed to providing quality education and fostering innovation in the field of engineering and technology. ABES offers a wide range of undergraduate and postgraduate programs in various engineering disciplines, including Computer Science, Electronics, Mechanical, Civil, and more. The college is known for its state-of-the-art infrastructure, experienced faculty, and strong industry connections, which contribute to the holistic development of its students. ABES Engineering College aims to nurture talent and prepare students for successful careers in the ever-evolving world of technology.');
-//     }
-//     else{
-//         req.url=='/contact'
-//         res.end('image src=https://erp.abes.ac.in/onlineenquiry/SignIn.aspx');
-//     }
-
-
-// })
-// myserver.listen(8000,()=> {
-//     console.log('Server is running on port 8000');
-// })
 const http = require('http');
 
 const myserver = http.createServer((req, res) => {
@@ -40,3 +21,75 @@ const myserver = http.createServer((req, res) => {
 myserver.listen(8000, () => {
     console.log('Server is running on port 8000');
 });
+const fs = require('fs');
+
+const result = fs.readFileSync('hello.txt', 'utf-8');
+console.log(result);
+const fs = require('fs');
+ fs.writeFile("./a.txt","Abes College is",() => { });Fi
+fs.readFile("./a.txt", "utf-8", (err, result) => {
+    if(err) {
+        console.log(err);
+    }
+       else {
+            console.log(result);
+        }
+    });
+    fs.writeFile("./a.txt", "utf-8", (err, result) => {
+    if(err) {
+        console.log(err);
+    }
+       else {
+            console.log(result);
+        }
+    });
+
+    fs.appendFileSync("./a.txt",'good');
+    fs.readFile("./a.txt", "utf-8", (err, result) => {
+
+    // }
+    fs.appendFile("./a.txt",`good`,(err)=>{
+    if(err)
+    {
+        console.log("error",err)
+    }
+    
+
+});
+fs.cpSync("./a.txt","./b.txt");
+fs.cp("./a.txt","./c.txt",(err)=>{
+    if(err)
+    {
+        console.log("error",err)
+    }
+});
+
+fs.unlinkSync("./a.txt");
+fs.unkink("./a.txt",(err)=>{
+    if(err) {
+        console.log("ereor",err)
+    }
+})
+
+const os = require('os');
+console.log("platform", os.platform());
+console.log("userInfo", os.userInfo());
+console.log("CPU",os.arch());
+console.log("free memory", os.freemem());
+console.log("total memory", os.totalmem());
+console.log("uptime", os.uptime());
+console.log("Home dir", os.homedir());
+console.log("Host name", os.hostname());
+
+const http =require('http');
+const fs = require('fs');
+const home=fs.readFileSync('./a.html');
+
+const myserver = http.createServer((req, res) => {
+    res.end(home);
+});
+
+myserver.listen(4000, () => {
+    console.log('Server is running on port 4000');
+});
+
